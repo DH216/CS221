@@ -1,0 +1,11 @@
+dataset,is_cs,S_repro,S_paper,glot_mask_EM,glot_mask_PM,glot_mask_pct_EM,glot_mask_FP,glot_mask_paper_EM,glot_mask_paper_PM,glot_mask_paper_FP,glot_base_EM,glot_base_PM,glot_base_pct_EM,glot_base_FP,glot_base_paper_EM,glot_base_paper_PM,glot_base_paper_FP,open_mask_EM,open_mask_PM,open_mask_pct_EM,open_mask_FP,open_mask_paper_EM,open_mask_paper_PM,open_mask_paper_FP,open_base_EM,open_base_PM,open_base_pct_EM,open_base_FP,open_base_paper_EM,open_base_paper_PM,open_base_paper_FP,glot_mask_FP_from_mono
+cs_tur_eng,True,339,333,83,336,24.48,0.0,91,328,0.0,4,333,1.18,0.0,4,327,0.0,62.0,333.0,18.29,1.0,68.0,327.0,0.0,4.0,331.0,1.18,0.0,4.0,326.0,0.0,0.0
+cs_eus_spa,True,441,440,57,430,12.93,0.0,43,430,0.0,9,427,2.04,0.0,9,426,0.0,62.0,428.0,14.06,0.0,47.0,426.0,0.0,9.0,424.0,2.04,3.0,9.0,424.0,3.0,0.0
+cs_hin_eng,True,256,253,20,220,7.81,13.0,29,219,0.0,4,211,1.56,3.0,5,211,0.0,,,,,,,,,,,,,,,0.0
+cs_npi_eng,True,729,712,19,396,2.61,0.0,22,444,0.0,0,377,0.0,0.0,0,420,0.0,,,,,,,,,,,,,,,0.0
+mono_eus,False,353,357,350,351,99.15,,354,354,,351,351,99.43,,353,353,,352.0,352.0,99.72,,355.0,355.0,,352.0,352.0,99.72,,355.0,355.0,,
+mono_spa,False,354,347,333,344,94.07,,335,337,,342,347,96.61,,337,340,,278.0,303.0,78.53,,297.0,300.0,,289.0,314.0,81.64,,287.0,311.0,,
+mono_tur,False,345,340,332,343,96.23,,333,337,,340,342,98.55,,335,337,,324.0,340.0,93.91,,329.0,334.0,,334.0,340.0,96.81,,329.0,335.0,,
+mono_hin,False,29,29,16,18,55.17,,18,19,,17,19,58.62,,17,18,,,,,,,,,,,,,,,,
+mono_npi,False,199,197,53,63,26.63,,63,75,,54,66,27.14,,68,72,,,,,,,,,,,,,,,,
+mono_eng,False,513,508,463,492,90.25,,459,490,,481,488,93.76,,486,490,,377.0,447.0,73.49,,428.0,469.0,,411.0,422.0,80.12,,455.0,462.0,,

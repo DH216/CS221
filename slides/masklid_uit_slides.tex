@@ -1,0 +1,436 @@
+% !TEX TS-program = xelatex
+\documentclass[aspectratio=169,10pt]{beamer}
+
+\usepackage{fontspec}
+\setsansfont{Segoe UI}
+\setmainfont{Segoe UI}
+\setmonofont{Consolas}
+\newfontfamily\cjkfont{Microsoft YaHei}
+\newfontfamily\arabfont[Script=Arabic]{Arial}
+
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage{tcolorbox}
+\usepackage{xcolor}
+
+% UIT Color Theme (matching Group 2's clean Beamer aesthetic)
+\definecolor{uitblue}{RGB}{24,49,135}
+\definecolor{uitnavy}{RGB}{15,35,105}
+\definecolor{uitgreen}{RGB}{0,115,65}
+\definecolor{uitred}{RGB}{185,35,35}
+\definecolor{uitbg}{RGB}{244,247,252}
+\definecolor{oiblue}{RGB}{0,114,178}
+
+\usetheme{Madrid}
+\usecolortheme{default}
+\setbeamercolor{structure}{fg=uitblue}
+\setbeamercolor{frametitle}{bg=uitblue,fg=white}
+\setbeamercolor{title}{bg=uitblue,fg=white}
+\setbeamercolor{palette primary}{bg=uitblue,fg=white}
+\setbeamercolor{palette secondary}{bg=uitnavy,fg=white}
+\setbeamercolor{palette tertiary}{bg=uitblue,fg=white}
+\setbeamerfont{frametitle}{series=\bfseries,size=\large}
+\setbeamertemplate{navigation symbols}{}
+
+\setbeamertemplate{footline}{%
+  \leavevmode%
+  \hbox{%
+    \begin{beamercolorbox}[wd=.20\paperwidth,ht=2.4ex,dp=1ex,center]{palette secondary}%
+      \usebeamerfont{author in head/foot}UIT -- CS221
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.65\paperwidth,ht=2.4ex,dp=1ex,center]{palette primary}%
+      \usebeamerfont{title in head/foot}MaskLID: Code-Switching LID via Iterative Masking
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.15\paperwidth,ht=2.4ex,dp=1ex,center]{palette secondary}%
+      \insertframenumber{} / \inserttotalframenumber
+    \end{beamercolorbox}%
+  }%
+}
+
+\newtcolorbox{uibox}[2][uitblue]{
+  colback=white, colframe=#1, fonttitle=\bfseries,
+  title={#2}, boxrule=0.8pt, arc=3pt, top=4pt, bottom=4pt, left=6pt, right=6pt
+}
+
+\title[MaskLID (ACL 2024)]{MaskLID: Code-Switching Language Identification through Iterative Masking}
+\subtitle{Tái lập, Mở rộng Đa phương pháp \& Phân tích Cơ chế Chẩn đoán}
+\author{Đồ án Môn học CS221}
+\institute{Trường Đại học Công nghệ Thông tin (UIT)}
+\date{ACL 2024 Short Papers}
+
+\begin{document}
+
+% Slide 1: Title & Paper Info
+\begin{frame}{MaskLID: Code-Switching Language Identification through Iterative Masking}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\footnotesize
+\begin{uibox}[uitblue]{Thông tin bài báo}
+\begin{itemize}\setlength\itemsep{1pt}\setlength\parskip{0pt}
+  \item \textbf{Hội nghị:} ACL 2024 (Short Papers, pp. 459--469)
+  \item \textbf{Tác giả:} Amir Hossein Kargaran, François Yvon, Hinrich Schütze (LMU Munich \& Sorbonne)
+  \item \textbf{Mã nguồn:} \texttt{github.com/cisnlp/MaskLID}
+\end{itemize}
+\end{uibox}
+\vspace{0.1em}
+\begin{uibox}[uitgreen]{Bài toán giải quyết}
+\begin{itemize}\setlength\itemsep{1pt}\setlength\parskip{0pt}
+  \item \textbf{Chủ đề:} Nhận diện ngôn ngữ chuyển mã (\textit{Code-Switching LID}) cấp câu.
+  \item \textbf{Mục tiêu:} Xác định đúng \textbf{tập ngôn ngữ} $\{L_1, L_2, \dots\}$ mà \textbf{không cần huấn luyện lại} mô hình LID nền.
+\end{itemize}
+\end{uibox}
+\end{column}
+\begin{column}{0.50\textwidth}
+\begin{uibox}[oiblue]{Ý tưởng cốt lõi (Training-Free)}
+\centering
+\begin{tikzpicture}[node distance=0.55cm, every node/.style={font=\small, align=center}]
+  \node[draw=uitblue, rounded corners, fill=uitbg, minimum width=5.6cm, inner sep=4pt] (s0) {Câu vào $s$: \textit{"bir kahve ... falling in love"}};
+  \node[draw=uitblue, rounded corners, fill=white, below=of s0, minimum width=5.6cm, inner sep=4pt] (s1) {Vòng 1 (FastText): Đoán $L_1 = \text{tur\_Latn}$};
+  \node[draw=uitred, rounded corners, fill=red!5, below=of s1, minimum width=5.6cm, inner sep=4pt] (s2) {Che (\texttt{<MASK>}) các từ top-$\alpha$ của $L_1$};
+  \node[draw=uitgreen, rounded corners, fill=green!7, below=of s2, minimum width=5.6cm, inner sep=4pt] (s3) {Vòng 2: Phần còn lại lộ rõ $L_2 = \text{eng\_Latn}$};
+  \draw[-{Stealth}] (s0) -- (s1);
+  \draw[-{Stealth}] (s1) -- (s2);
+  \draw[-{Stealth}] (s2) -- (s3);
+\end{tikzpicture}
+\end{uibox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% Slide 2: Motivation
+\begin{frame}{Động lực: Vì sao LID hiện đại thất bại trên câu Code-Switching?}
+\begin{uibox}[uitred]{Hai nút thắt của Softmax đơn ngữ (OpenLID, GlotLID)}
+\begin{enumerate}
+  \item \textbf{Bão hòa Softmax (Softmax Saturation):} Ràng buộc $\sum_{c=1}^N P(c|s) = 1$ khiến ngôn ngữ chính $L_1$ hút $80\%\text{--}99\%$ xác suất, đẩy $L_2$ xuống dưới ngưỡng cắt $0.30$.
+  \item \textbf{Chèn lấn theo họ ngôn ngữ (Language-Family Crowding):} Khi mở rộng $N \ge 200$ ngôn ngữ, các ngôn ngữ họ hàng gần với $L_1$ chia sẻ nhiều subword n-gram và chiếm trọn Top-2 $\to$ Top-10.
+\end{enumerate}
+\end{uibox}
+\vspace{0.25em}
+\begin{uibox}[uitblue]{Ví dụ thực tế từ thực nghiệm (Câu TR--EN)}
+\textbf{Câu:} \textit{"dip not koyuyor bi de kademsizler lafın arasına but it's optional diye"}
+\begin{itemize}
+  \item \textbf{GlotLID Vòng 1:} Top-5 là \texttt{tur\_Latn (99.92\%)}, \texttt{crh\_Latn}, \texttt{azj\_Latn}, \texttt{uzn\_Latn}, \texttt{tuk\_Latn}.
+  \item Tiếng Anh (\texttt{eng\_Latn}) bị đẩy xuống \textbf{hạng 6} ($P = 0.0003\%$) $\Rightarrow$ Baseline Softmax đoán sai hoàn toàn!
+\end{itemize}
+\end{uibox}
+\end{frame}
+
+% Slide 3: Contributions
+\begin{frame}{Đóng góp chính của bài báo MaskLID}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{uibox}[uitblue]{1. Phương pháp Không Huấn luyện}
+\begin{itemize}
+  \item Không cần dữ liệu CS để fine-tune hay huấn luyện lại.
+  \item Không cần từ điển từ neo (\textit{lexical anchors}) bên ngoài.
+  \item Dùng chính trọng số nội tại của mô hình FastText LID sẵn có.
+\end{itemize}
+\end{uibox}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{uibox}[uitgreen]{2. Nhanh, Tổng quát \& Giải thích được}
+\begin{itemize}
+  \item Độ phức tạp chỉ $O(\lambda \cdot T \cdot N \log \beta)$ ($\sim 12.6$ ms/câu trên CPU).
+  \item Hỗ trợ tùy ý cặp ngôn ngữ (kể cả không có tiếng Anh).
+  \item Xuất được \textbf{cụ thể từ nào thuộc ngôn ngữ nào}.
+\end{itemize}
+\end{uibox}
+\end{column}
+\end{columns}
+\vspace{0.3em}
+\begin{uibox}[oiblue]{So sánh nhanh 3 trường phái CS-LID trong đồ án}
+\small
+\textbf{Vanilla Softmax} (nhanh, $1.2$ ms, bỏ sót $L_2$) \quad vs. \quad \textbf{MaskLID} (training-free, $12.6$ ms, lộ rõ $L_2$) \quad vs. \quad \textbf{MultiLID OVA} (huấn luyện lại Sigmoid, $0.36$ ms, dễ dương tính giả đơn ngữ nếu thiếu dữ liệu CS).
+\end{uibox}
+\end{frame}
+
+% Slide 4: Math Foundation
+\begin{frame}{Cơ sở Toán học: Khai thác tính tuyến tính của FastText}
+\begin{uibox}[uitblue]{Mô hình FastText cấp câu \& Ma trận đóng góp cấp từ $\mathbf{V}(s)$}
+Với câu $s$ tách theo khoảng trắng thành $W$ từ, mỗi từ $t$ có vector biểu diễn $\mathbf{x}_t \in \mathbb{R}^d$ (tổng embedding các subword n-gram tạo nên từ đó). Xác suất hậu nghiệm:
+$$P(c \mid s) = \frac{\exp\!\left(\mathbf{b}_c \cdot \frac{1}{T}\sum_{t=1}^T \mathbf{x}_t\right)}{\sum_{c'=1}^N \exp\!\left(\mathbf{b}_{c'} \cdot \frac{1}{T}\sum_{t=1}^T \mathbf{x}_t\right)}$$
+MaskLID tính ma trận logit $\mathbf{V}(s) \in \mathbb{R}^{N \times W}$ đo đóng góp của từng từ $t$ cho ngôn ngữ $c$:
+$$\mathbf{V}_{c,t}(s) = \mathbf{b}_c \cdot \mathbf{x}_t$$
+\end{uibox}
+\begin{uibox}[uitgreen]{Ý nghĩa trực quan}
+Nếu $\mathbf{V}_{L_u, t}(s)$ nằm trong top-$\alpha$ giá trị cao nhất cột $t$, từ $t$ là \textbf{từ neo giả (pseudo-anchor)} đặc trưng mạnh cho $L_u$ và có thể che đi mà ít làm hỏng tín hiệu của $L_2$.
+\end{uibox}
+\end{frame}
+
+% Slide 5: Hyperparameters
+\begin{frame}{Kiến trúc Tham số: Vai trò tách biệt của $\alpha, \beta, \tau, \lambda$}
+\begin{table}
+\centering
+\small
+\begin{tabular}{ccp{8.6cm}}
+\toprule
+\textbf{Tham số} & \textbf{Mặc định} & \textbf{Vai trò trong thuật toán} \\
+\midrule
+$\alpha$ & $3$ & \textbf{Ngưỡng che mạnh:} Che từ $t$ nếu $L_u$ nằm trong top-$\alpha$ cột $\mathbf{V}_{:,t}$. \\
+$\beta$ & $15$ & \textbf{Ngưỡng gán yếu ($\beta > \alpha$):} Gom từ kiểm chứng độ tin cậy của $L_u$ (không che nếu ngoài top-$\alpha$). \\
+$\tau$ & $20$ B & \textbf{Độ dài tối thiểu (byte):} Dừng nếu phần còn lại $< \tau$ để tránh đoán nhầm từ ngắn. \\
+$\lambda$ & $2$ & \textbf{Số vòng lặp tối đa:} Số ngôn ngữ tối đa cần bóc tách. \\
+$p_{\min}$ & $0.90$ & \textbf{Ngưỡng tin cậy (Appendix B):} Tập từ gán cho $L_u$ phải đạt xác suất $> 0.90$. \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{uibox}[uitred]{Tại sao cần tách riêng $\alpha$ và $\beta$?}
+Nếu chỉ dùng $\alpha$ nhỏ để kiểm chứng độ dài $\ge \tau$ byte thì dễ thiếu từ; ngược lại nếu dùng $\beta$ lớn để che thì sẽ xóa nhầm luôn các từ của $L_2$. Tách $\alpha < \beta$ giúp vừa bảo toàn $L_2$, vừa kiểm soát chặt $\#FP$.
+\end{uibox}
+\end{frame}
+
+% Slide 6: Running Example Step 1
+\begin{frame}{Minh họa Thuật toán qua Ví dụ Xuyên suốt (Bước 1/2)}
+\begin{uibox}[uitblue]{Câu ví dụ thực tế từ tập TR--EN (\texttt{cs\_tur\_eng})}
+\textit{"dip not koyuyor bi de kademsizler lafın arasına \textbf{but it's optional} diye"}
+\end{uibox}
+\begin{table}
+\centering
+\scriptsize
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Từ ($t$)} & \textbf{Top-1 nhãn ($\mathbf{V}_{:,t}$)} & \textbf{Hạng \texttt{tur\_Latn}} & \textbf{Hạng \texttt{eng\_Latn}} & \textbf{Hành động ($\alpha=3, \beta=15$)} \\
+\midrule
+\texttt{koyuyor} & \texttt{tur\_Latn} & \textbf{1} ($\le 3$) & $>20$ & \textcolor{uitred}{\textbf{CHE (Mask)}} + Gán $L_1$ \\
+\texttt{kademsizler} & \texttt{tur\_Latn} & \textbf{1} ($\le 3$) & $>20$ & \textcolor{uitred}{\textbf{CHE (Mask)}} + Gán $L_1$ \\
+\texttt{lafın} & \texttt{tur\_Latn} & \textbf{1} ($\le 3$) & $>20$ & \textcolor{uitred}{\textbf{CHE (Mask)}} + Gán $L_1$ \\
+\texttt{arasına} & \texttt{tur\_Latn} & \textbf{1} ($\le 3$) & $>20$ & \textcolor{uitred}{\textbf{CHE (Mask)}} + Gán $L_1$ \\
+\texttt{diye} & \texttt{knc\_Latn} & \textbf{8} ($3 < 8 \le 15$) & $51$ & Giữ lại (chỉ gán yếu $\beta$) \\
+\texttt{it's} & \texttt{eng\_Latn} & $>15$ & \textbf{1} & \textcolor{uitgreen}{\textbf{GIỮ NGUYÊN}} \\
+\texttt{but / optional} & \texttt{zsm / hne} & $>15$ & \textbf{2} & \textcolor{uitgreen}{\textbf{GIỮ NGUYÊN}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{uibox}[uitgreen]{Kết quả sau Vòng 1}
+Phần còn lại chưa bị che: \textit{"dip not bi de \textbf{but it's optional} diye"} ($36\text{ bytes} > \tau=20\text{B}$) $\Rightarrow$ Tiếp tục Vòng 2!
+\end{uibox}
+\end{frame}
+
+% Slide 7: Running Example Step 2
+\begin{frame}{Minh họa Thuật toán qua Ví dụ Xuyên suốt (Bước 2/2)}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{uibox}[uitred]{Trước khi che (Vòng 1)}
+\begin{itemize}
+  \item \texttt{tur\_Latn}: \textbf{99.92\%}
+  \item \texttt{crh\_Latn}: 0.06\%
+  \item \texttt{azj\_Latn}: 0.004\%
+  \item \texttt{eng\_Latn}: \textbf{Hạng 6 (0.0003\%)}
+\end{itemize}
+\end{uibox}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{uibox}[uitgreen]{Sau khi che 4 từ Thổ (Vòng 2)}
+\begin{itemize}
+  \item \texttt{eng\_Latn}: \textbf{Hạng 1 (70.63\%)} $\checkmark$
+  \item \texttt{tur\_Latn}: 14.07\%
+  \item \texttt{yor\_Latn}: 7.89\%
+  \item Tập nhãn xuất: \textbf{\{\texttt{tur\_Latn}, \texttt{eng\_Latn}\}}
+\end{itemize}
+\end{uibox}
+\end{column}
+\end{columns}
+\vspace{0.35em}
+\begin{uibox}[oiblue]{Cơ chế cốt lõi}
+Không cần huấn luyện lại hay trọng số mới, chỉ việc loại bỏ 4 token neo của $L_1$ đã giải phóng hoàn toàn không gian Softmax cho $L_2$ nhảy từ 0.0003\% lên 70.63\%.
+\end{uibox}
+\end{frame}
+
+% Slide 8: Theoretical Limitations
+\begin{frame}{Hạn chế nội tại từ thiết kế của MaskLID}
+\begin{uibox}[uitred]{3 điểm yếu dự báo trước từ cơ chế (Mục 5 \& Appendix D bài báo)}
+\begin{enumerate}
+  \item \textbf{Chèn từ đơn lẻ ($\le \tau$ byte):} Nếu phần $L_2$ chỉ có 1 từ ngắn (vd: \textit{"status"}), phần còn lại $\le 20\text{B}$ bị điều kiện dừng $\tau$ chặn lại (tránh đoán nhầm sang tiếng Na Uy / Kinyarwanda).
+  \item \textbf{Phụ thuộc khoảng trắng tách từ:} Hàm \texttt{get\_line()} tách token theo dấu cách $\Rightarrow$ Với tiếng Trung (\texttt{ASCEND}), chữ Hán dính liền tiếng Anh bị gom thành 1 token duy nhất!
+  \item \textbf{Phương ngữ gần (\texttt{LinCE MSA--EA}):} Khi $L_1$ và $L_2$ dùng chung kho hình vị/n-gram (Ả Rập chuẩn vs. Ai Cập), che từ của $L_1$ dễ xóa luôn tín hiệu của $L_2$.
+\end{enumerate}
+\end{uibox}
+\end{frame}
+
+% Slide 9: Experimental Setup
+\begin{frame}{Thiết lập Thực nghiệm: 3 Phương pháp $\times$ 13 Tập dữ liệu}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{uibox}[uitblue]{3 Phương pháp đối chiếu}
+\begin{itemize}
+  \item \textbf{Vanilla Softmax:} GlotLID v3 / OpenLID ($p > 0.30$, top-2).
+  \item \textbf{MaskLID:} Giữ nguyên bản gốc ($\alpha=3, \beta=15, \lambda=2, \tau=20\text{B}, p_{\min}=0.9$).
+  \item \textbf{MultiLID (OVA):} Huấn luyện \texttt{loss='ova'} trên 203 nhãn đơn ngữ (FLORES-200 + LinCE train, đã xáo trộn), kiểm tra ở ngưỡng động ($\max - \text{std}$) và $0.5, 0.3, 0.15$.
+\end{itemize}
+\end{uibox}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{uibox}[uitgreen]{13 Tập dữ liệu (Lọc CS $>40$B, Mono $>20$B)}
+\begin{itemize}
+  \item \textbf{4 CS gốc:} TR--EN (339), EU--ES (441), HI--EN (256), NE--EN (729).
+  \item \textbf{6 Đơn ngữ:} Basque (353), Spanish (354), Turkish (345), Hindi (29), Nepali (199), English (513).
+  \item \textbf{3 CS mở rộng:} \texttt{LinCE ES--EN} (926), \texttt{LinCE MSA--EA} (158), \texttt{ASCEND ZH--EN} (213).
+\end{itemize}
+\end{uibox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% Slide 10: MultiLID Summary
+\begin{frame}{Đối thủ trực tiếp: MultiLID (One-vs-All, EACL 2024)}
+\begin{uibox}[uitblue]{Khác biệt bản chất hàm mục tiêu}
+\begin{itemize}
+  \item \textbf{Softmax (Vanilla / MaskLID):} $\sum_{c=1}^N P(c|s) = 1$ $\Rightarrow$ Các nhãn cạnh tranh nhau khốc liệt.
+  \item \textbf{One-vs-All Sigmoid (MultiLID):} $N$ bộ phân loại nhị phân độc lập $\sigma(z_c) = \frac{1}{1+e^{-z_c}} \in (0,1)$, không có ràng buộc tổng bằng 1.
+\end{itemize}
+\end{uibox}
+\vspace{0.2em}
+\begin{uibox}[uitred]{Hệ quả thực nghiệm khi huấn luyện thuần đơn ngữ}
+Trên câu đơn ngữ (đặc biệt \texttt{mono\_eng}), nhiều Sigmoid họ hàng cùng kích hoạt khiến tổng $\sum \sigma(z_c)$ lên tới \textbf{2.31} $\Rightarrow$ tăng báo động giả. Ngược lại, trên câu trộn CS chưa qua dữ liệu tổng hợp, n-gram xung đột kéo cả 2 Sigmoid tụt xuống ($\sum \sigma \approx 0.30$ trên TR--EN).
+\end{uibox}
+\end{frame}
+
+% Slide 11: Table 1 Paper vs Reproduce
+\begin{frame}{Trụ cột 1: Tái lập Bảng 1 (\textit{Paper vs. Reproduce})}
+\begin{table}
+\centering
+\scriptsize
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Tập dữ liệu} & \textbf{\#S (Paper/Repro)} & \textbf{Glot+Mask (Paper)} & \textbf{Glot+Mask (Repro)} & \textbf{Glot Base} & \textbf{Open+Mask} & \textbf{Open Base} \\
+\midrule
+\textbf{CS Turkish--English} & 333 / 339 & \textbf{91/328} & \textbf{83/336} (24.5\%) & 4/333 (1.2\%) & 62/333 (18.3\%) & 4/331 \\
+\textbf{CS Basque--Spanish} & 440 / 441 & 43/430 & 57/430 (12.9\%) & 9/427 (2.0\%) & \textbf{62/428} (14.1\%) & 9/424 \\
+\textbf{CS Hindi--English} & 253 / 256 & \textbf{29/219} & \textbf{20/220} (7.8\%) & 4/211 (1.6\%) & - & - \\
+\textbf{CS Nepali--English} & 712 / 729 & \textbf{22/444} & \textbf{19/396} (2.6\%) & 0/377 (0.0\%) & - & - \\
+\midrule
+Single Basque & 357 / 353 & 354/354 & 350/351 & 351/351 & 352/352 & 352/352 \\
+Single Spanish & 347 / 354 & 335/337 & 333/344 & 342/347 & 278/303 & 289/314 \\
+Single Turkish & 340 / 345 & 333/337 & 332/343 & 340/342 & 324/340 & 334/340 \\
+Single English & 508 / 513 & 459/490 & 463/492 & 481/488 & 377/447 & 411/422 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{uibox}[uitgreen]{Nhận xét đối chiếu}
+Bản tái lập khớp sát xu hướng bài báo gốc: MaskLID cải thiện $\#EM$ gấp \textbf{5--21 lần} và giữ \textbf{0 ca dương tính giả từ đơn ngữ ($\text{FP}_{\text{mono}} = 0$)}. Sai lệch nhỏ về $\#S$ (1--17 câu) do chi tiết làm sạch dấu câu/số.
+\end{uibox}
+\end{frame}
+
+% Slide 12: Figure 1 (Assertion-Evidence)
+\begin{frame}{Trụ cột 1: MaskLID tăng tỷ lệ nhận diện đúng CS gấp 5--21 lần}
+\centering
+\includegraphics[width=0.92\textwidth,height=0.80\textheight,keepaspectratio]{../results/figures/fig1_table1_reproduction.png}
+\end{frame}
+
+% Slide 13: Figure 2 (Why MaskLID beats Vanilla)
+\begin{frame}{Trụ cột 2: Tại sao MaskLID thắng Vanilla Softmax?}
+\centering
+\includegraphics[width=0.95\textwidth,height=0.80\textheight,keepaspectratio]{../results/figures/fig2_l2_rank_prob_shift.png}
+\end{frame}
+
+% Slide 14: Figure 3 (Why MaskLID differs from MultiLID)
+\begin{frame}{Trụ cột 2: Tại sao MaskLID khác MultiLID (One-vs-All)?}
+\centering
+\includegraphics[width=0.92\textwidth,height=0.80\textheight,keepaspectratio]{../results/figures/fig3_method_tradeoff_multilid.png}
+\end{frame}
+
+% Slide 15: Figure 4 (Stratified L2 length)
+\begin{frame}{Trụ cột 2: Điểm mù nằm ở phần $L_2 \le 20$ Byte (chèn 1--2 từ ngắn)}
+\centering
+\includegraphics[width=0.92\textwidth,height=0.80\textheight,keepaspectratio]{../results/figures/fig4_l2_byte_length_strata.png}
+\end{frame}
+
+% Slide 16: Extended Datasets Rationale
+\begin{frame}{Trụ cột 3: Mở rộng 3 Bộ dữ liệu theo thảo luận Appendix D}
+\begin{table}
+\centering
+\small
+\begin{tabular}{llp{6.5cm}}
+\toprule
+\textbf{Bộ dữ liệu} & \textbf{Cặp ngôn ngữ} & \textbf{Mục tiêu kiểm chứng cơ chế} \\
+\midrule
+\texttt{LinCE lid\_spaeng} & Tây Ban Nha -- Anh & Giao thoa từ đồng dạng (\textit{cognates}) cùng chữ Latin, tài nguyên cao. \\
+\texttt{LinCE lid\_msaea} & Ả Rập chuẩn -- Ai Cập & Phương ngữ siêu gần (tác giả né trong Bảng 1 vì FPR nền cao). \\
+\texttt{ASCEND (Test)} & Trung -- Anh & Khác hệ chữ viết nhưng tiếng Trung không dùng khoảng trắng tách từ. \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{uibox}[uitred]{Giả thuyết đặt ra trước khi chạy}
+Không phải cứ khác hệ chữ viết (\texttt{ASCEND}) là MaskLID sẽ đạt $\%EM$ cao: nếu từ tiếng Anh dính liền Hán tự, bộ tách từ theo khoảng trắng sẽ gộp cả cụm thành 1 token và che nhầm!
+\end{uibox}
+\end{frame}
+
+% Slide 17: Figure 5 (Cross-dataset Stress Test)
+\begin{frame}{Trụ cột 3: Tại sao kết quả khác biệt giữa 3 bộ dữ liệu mở rộng?}
+\centering
+\includegraphics[width=0.96\textwidth,height=0.80\textheight,keepaspectratio]{../results/figures/fig5_cross_dataset_stress_test.png}
+\end{frame}
+
+% Slide 18: Quantitative Explanation of Extended Datasets
+\begin{frame}{Giải mã định lượng: Mỗi tập dữ liệu lộ một cơ chế gãy riêng}
+\begin{columns}[T]
+\begin{column}{0.32\textwidth}
+\begin{uibox}[uitblue]{LinCE ES--EN (10.5\% EM)}
+\begin{itemize}
+  \item Nhóm Rôman (\texttt{ayr, pap, por}) chèn vào Top-3 từ chung.
+  \item Chỉ che được \textbf{25.3\%} từ ở Vòng 1 $\Rightarrow$ \textbf{48.1\%} lặp lại nhãn $L_1$ ở Vòng 2.
+\end{itemize}
+\end{uibox}
+\end{column}
+\begin{column}{0.32\textwidth}
+\begin{uibox}[uitred]{LinCE MSA--EA (27.9\% EM)}
+\begin{itemize}
+  \item Chung gốc từ Ả Rập nên bước che $L_1$ \textbf{xóa nhầm tới 38.6\% từ của $L_2$} (gấp 5$\times$ Latin).
+  \item \textbf{55.1\%} thất bại kiểm chứng $\beta$.
+\end{itemize}
+\end{uibox}
+\end{column}
+\begin{column}{0.32\textwidth}
+\begin{uibox}[uitgreen]{ASCEND ZH--EN (5.6\% EM)}
+\begin{itemize}
+  \item \textbf{100\%} (213/213) câu có Hán--Anh dính chữ không dấu cách.
+  \item Che tới \textbf{73.9\%} token ở Vòng 1 $\Rightarrow$ \textbf{72.3\%} dừng sớm vì $\tau \le 20$B.
+\end{itemize}
+\end{uibox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% Slide 19: Figure 6 (Ablation)
+\begin{frame}{Trụ cột 4: Ablation Study ngưỡng $\tau$ và $\alpha$ — Điểm cân bằng Pareto}
+\centering
+\includegraphics[width=0.95\textwidth,height=0.80\textheight,keepaspectratio]{../results/figures/fig6_ablation_tau_alpha.png}
+\end{frame}
+
+% Slide 20: Qualitative Error Taxonomy
+\begin{frame}{Phân tích Lỗi Định tính: Ca thực tế từ Nhật ký Dự đoán}
+\begin{table}
+\centering
+\scriptsize
+\begin{tabular}{p{2.9cm}p{5.5cm}cc}
+\toprule
+\textbf{Dạng lỗi / Ca} & \textbf{Câu mẫu trích từ tập test} & \textbf{Nhãn chuẩn} & \textbf{MaskLID} \\
+\midrule
+\textbf{1. Ngắn $\le \tau$ (TR--EN)} & \textit{yarın bir status yapıp işlerin üstünden geçelim} & \texttt{tur, eng} & \texttt{tur} \\
+\textbf{2. Đồng dạng (ES--EN)} & \textit{Redland Market Village de Halloween Trick-or-Treat...} & \texttt{spa, eng} & \texttt{spa} \\
+\textbf{3. Trùng gốc (MSA--EA)} & {\arabfont كانت الفتنة نائمة فعاقب الله من أيقظها .. الطف باسكندرية...} & \texttt{arb, arz} & \texttt{ary, arz} \\
+\textbf{4. Dính chữ (ASCEND)} & \textit{no}{\cjkfont 我专业是那个}\textit{i s m information systems...} & \texttt{cmn, eng} & \texttt{swe} \\
+\textbf{5. MultiLID FP (Mono)} & \textit{nola dakit hau deklaratu behar dudan?} & \texttt{eus} & \texttt{eus} $\checkmark$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{uibox}[oiblue]{Ghi chú dòng 5}
+Với câu đơn ngữ tiếng Basque (\texttt{mono\_eus}) ở dòng 5, \texttt{MaskLID} đoán đúng \texttt{eus\_Latn}, trong khi \texttt{MultiLID} kích hoạt đồng thời 2 Sigmoid (\texttt{eus\_Latn, tur\_Latn}) gây báo động giả đa nhãn.
+\end{uibox}
+\end{frame}
+
+% Slide 21: Conclusion
+\begin{frame}{Tổng kết \& Khuyến nghị ứng dụng}
+\begin{uibox}[uitblue]{3 Đóng góp kiểm chứng từ thực nghiệm}
+\begin{enumerate}
+  \item \textbf{Hiệu quả vượt trội không cần huấn luyện:} MaskLID giải phóng $L_2$ khỏi bão hòa Softmax, tăng $\%EM$ gấp 5--21$\times$ trên 4 tập gốc với $\text{FP}_{\text{mono}} = 0$.
+  \item \textbf{Lợi thế so với MultiLID:} Kiểm soát báo động giả đơn ngữ tốt hơn hẳn mô hình OVA huấn luyện đơn ngữ (4.4\% vs. 8.6\%--30.1\% False-CS) và vẫn giữ tốc độ $\sim 80$ câu/giây trên CPU.
+  \item \textbf{Chỉ rõ 3 giới hạn thực tế:} Chèn 1 từ $\le 20$B ($2.36\%$ EM), che nhầm phương ngữ gần ($38.55\%$ trên MSA--EA), và tách từ khoảng trắng làm gãy cặp Hán--Anh dính chữ ($72.30\%$ dừng sớm).
+\end{enumerate}
+\end{uibox}
+\end{frame}
+
+\end{document}

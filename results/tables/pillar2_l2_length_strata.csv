@@ -1,0 +1,13 @@
+l2_bucket,method,S,EM,pct_EM,PM,pct_PM
+<= 20 B,vanilla_glot,1821,5,0.27,1457,80.01
+<= 20 B,masklid_glot,1821,43,2.36,1479,81.22
+<= 20 B,multilid_dyn,1821,0,0.0,1374,75.45
+<= 20 B,multilid_05,1821,0,0.0,1388,76.22
+21-40 B,vanilla_glot,603,15,2.49,492,81.59
+21-40 B,masklid_glot,603,147,24.38,515,85.41
+21-40 B,multilid_dyn,603,0,0.0,447,74.13
+21-40 B,multilid_05,603,0,0.0,444,73.63
+> 40 B,vanilla_glot,197,11,5.58,179,90.86
+> 40 B,masklid_glot,197,85,43.15,187,94.92
+> 40 B,multilid_dyn,197,1,0.51,141,71.57
+> 40 B,multilid_05,197,0,0.0,137,69.54

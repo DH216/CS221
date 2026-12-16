@@ -1,0 +1,8 @@
+dataset,S,masklid_pct_EM,mean_pct_words_masked_r1,mean_collateral_l2_masked_pct,pct_found_2_langs,pct_blocked_by_tau,pct_same_lang_repeated,pct_retry_failed
+cs_tur_eng,339,24.48,47.55,7.86,34.51,9.73,12.98,42.77
+cs_eus_spa,441,12.93,55.17,,15.87,50.57,3.4,30.16
+cs_hin_eng,256,7.81,22.43,7.33,37.11,0.39,35.16,27.34
+cs_npi_eng,729,2.61,18.51,7.89,32.92,1.37,18.38,47.33
+cs_spa_eng,926,10.48,25.3,3.2,20.84,0.76,48.06,30.35
+cs_msa_ea,158,27.85,44.13,38.55,43.04,0.63,1.27,55.06
+cs_zho_eng,213,5.63,73.93,3.48,7.04,72.3,1.41,19.25

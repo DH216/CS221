@@ -1,0 +1,1794 @@
+[
+  {
+    "case_id": "tr_en_success",
+    "title": "TR-EN: MaskLID giải phóng Softmax thành công",
+    "dataset": "cs_tur_eng",
+    "text": "dip not koyuyor bi de kademsizler lafın arasına but it's optional diye",
+    "gold": [
+      "eng_Latn",
+      "tur_Latn"
+    ],
+    "pred_vanilla": [
+      "tur_Latn"
+    ],
+    "pred_masklid": [
+      "eng_Latn",
+      "tur_Latn"
+    ],
+    "pred_multilid": [
+      "tur_Latn"
+    ],
+    "diag_masklid": {
+      "round1_top5": [
+        [
+          "tur_Latn",
+          0.9992384910583496
+        ],
+        [
+          "crh_Latn",
+          0.0006276904605329037
+        ],
+        [
+          "azj_Latn",
+          4.394981806399301e-05
+        ],
+        [
+          "uzn_Latn",
+          4.2536288674455136e-05
+        ],
+        [
+          "tuk_Latn",
+          2.8878963348688558e-05
+        ]
+      ],
+      "round1_l1": "tur_Latn",
+      "round1_l1_prob": 0.9992384910583496,
+      "round1_true_l2_rank": 6,
+      "round1_true_l2_prob": 3.3393660032743355e-06,
+      "total_words": 12,
+      "round1_masked_count": 4,
+      "round1_masked_words": [
+        "koyuyor",
+        "kademsizler",
+        "lafın",
+        "arasına"
+      ],
+      "round1_assigned_words": [
+        "koyuyor",
+        "kademsizler",
+        "lafın",
+        "arasına",
+        "diye"
+      ],
+      "collateral_masked_l2_words": [],
+      "collateral_masked_l2_count": 0,
+      "remained_bytes_after_r1": 36,
+      "round2_top5": [
+        [
+          "eng_Latn",
+          0.7063479423522949
+        ],
+        [
+          "tur_Latn",
+          0.14074835181236267
+        ],
+        [
+          "yor_Latn",
+          0.0789022371172905
+        ],
+        [
+          "ibo_Latn",
+          0.034701041877269745
+        ],
+        [
+          "uzn_Latn",
+          0.01858653500676155
+        ]
+      ],
+      "peek_round2_top1": [
+        "eng_Latn",
+        0.7063479423522949
+      ],
+      "termination_reason": "found_2_langs"
+    },
+    "word_logits": [
+      {
+        "word": "dip",
+        "top3": [
+          [
+            "zsm_Latn",
+            374.317
+          ],
+          [
+            "tuk_Latn",
+            364.3
+          ],
+          [
+            "sun_Latn",
+            337.872
+          ]
+        ],
+        "gold_ranks": {
+          "tur_Latn": 32,
+          "eng_Latn": 24
+        }
+      },
+      {
+        "word": "not",
+        "top3": [
+          [
+            "ace_Arab",
+            354.945
+          ],
+          [
+            "awa_Deva",
+            313.221
+          ],
+          [
+            "run_Latn",
+            253.527
+          ]
+        ],
+        "gold_ranks": {
+          "tur_Latn": 35,
+          "eng_Latn": 13
+        }
+      },
+      {
+        "word": "koyuyor",
+        "top3": [
+          [
+            "tur_Latn",
+            990.016
+          ],
+          [
+            "uzn_Latn",
+            614.071
+          ],
+          [
+            "ace_Arab",
+            585.254
+          ]
+        ],
+        "gold_ranks": {
+          "tur_Latn": 1,
+          "eng_Latn": 36
+        }
+      },
+      {
+        "word": "bi",
+        "top3": [
+          [
+            "yor_Latn",
+            474.513
+          ],
+          [
+            "kmr_Latn",
+            439.516
+          ],
+          [
+            "wol_Latn",
+            431.221
+          ]
+        ],
+        "gold_ranks": {
+          "tur_Latn": 25,
+          "eng_Latn": 137
+        }
+      },
+      {
+        "word": "de",
+        "top3": [
+          [
+            "lmo_Latn",
+            289.666
+          ],
+          [
+            "lij_Latn",
+            260.368
+          ],
+          [
+            "cat_Latn",
+            254.412
+          ]
+        ],
+        "gold_ranks": {
+          "tur_Latn": 73,
+          "eng_Latn": 193
+        }
+      },
+      {
+        "word": "kademsizler",
+        "top3": [
+          [
+            "tur_Latn",
+            890.547
+          ],
+          [
+            "tuk_Latn",
+            726.174
+          ],
+          [
+            "crh_Latn",
+            643.555
+          ]
+        ],
+        "gold_ranks": {
+          "tur_Latn": 1,
+          "eng_Latn": 101
+        }
+      },
+      {
+        "word": "lafın",
+        "top3": [
+          [
+            "tur_Latn",
+            454.26
+          ],
+          [
+            "azj_Latn",
+            415.04
+          ],
+          [
+            "knc_Latn",
+            403.578
+          ]
+        ],
+        "gold_ranks": {
+          "tur_Latn": 1,
+          "eng_Latn": 88
+        }
+      },
+      {
+        "word": "arasına",
+        "top3": [
+          [
+            "tur_Latn",
+            800.482
+          ],
+          [
+            "azj_Latn",
+            722.392
+          ],
+          [
+            "tel_Telu",
+            711.726
+          ]
+        ],
+        "gold_ranks": {
+          "tur_Latn": 1,
+          "eng_Latn": 95
+        }
+      },
+      {
+        "word": "but",
+        "top3": [
+          [
+            "zsm_Latn",
+            310.692
+          ],
+          [
+            "eng_Latn",
+            292.403
+          ],
+          [
+            "ind_Latn",
+            276.613
+          ]
+        ],
+        "gold_ranks": {
+          "tur_Latn": 32,
+          "eng_Latn": 2
+        }
+      },
+      {
+        "word": "it's",
+        "top3": [
+          [
+            "eng_Latn",
+            539.153
+          ],
+          [
+            "mag_Deva",
+            395.994
+          ],
+          [
+            "taq_Latn",
+            392.457
+          ]
+        ],
+        "gold_ranks": {
+          "tur_Latn": 86,
+          "eng_Latn": 1
+        }
+      },
+      {
+        "word": "optional",
+        "top3": [
+          [
+            "hne_Deva",
+            715.646
+          ],
+          [
+            "eng_Latn",
+            667.392
+          ],
+          [
+            "uzn_Latn",
+            609.79
+          ]
+        ],
+        "gold_ranks": {
+          "tur_Latn": 55,
+          "eng_Latn": 2
+        }
+      },
+      {
+        "word": "diye",
+        "top3": [
+          [
+            "knc_Latn",
+            743.679
+          ],
+          [
+            "pbt_Arab",
+            675.144
+          ],
+          [
+            "hin_Latn",
+            600.865
+          ]
+        ],
+        "gold_ranks": {
+          "tur_Latn": 8,
+          "eng_Latn": 51
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "tr_en_short_l2",
+    "title": "TR-EN: Bỏ sót do phần L2 <= 20 byte (ngưỡng tau)",
+    "dataset": "cs_tur_eng",
+    "text": "yarın bir status yapıp işlerin üstünden geçelim",
+    "gold": [
+      "eng_Latn",
+      "tur_Latn"
+    ],
+    "pred_vanilla": [
+      "tur_Latn"
+    ],
+    "pred_masklid": [
+      "tur_Latn"
+    ],
+    "pred_multilid": [
+      "tur_Latn"
+    ],
+    "diag_masklid": {
+      "round1_top5": [
+        [
+          "tur_Latn",
+          0.9960200190544128
+        ],
+        [
+          "crh_Latn",
+          0.003517210716381669
+        ],
+        [
+          "tuk_Latn",
+          0.00045356774353422225
+        ],
+        [
+          "azj_Latn",
+          8.971021088655107e-06
+        ],
+        [
+          "kmr_Latn",
+          1.9126642314404307e-07
+        ]
+      ],
+      "round1_l1": "tur_Latn",
+      "round1_l1_prob": 0.9960200190544128,
+      "round1_true_l2_rank": 49,
+      "round1_true_l2_prob": 1.2307766568062095e-12,
+      "total_words": 7,
+      "round1_masked_count": 5,
+      "round1_masked_words": [
+        "yarın",
+        "bir",
+        "yapıp",
+        "işlerin",
+        "geçelim"
+      ],
+      "round1_assigned_words": [
+        "yarın",
+        "bir",
+        "yapıp",
+        "işlerin",
+        "üstünden",
+        "geçelim"
+      ],
+      "collateral_masked_l2_words": [],
+      "collateral_masked_l2_count": 0,
+      "remained_bytes_after_r1": 17,
+      "round2_top5": [],
+      "peek_round2_top1": [
+        "tuk_Latn",
+        0.32269856333732605
+      ],
+      "termination_reason": "remained_bytes_below_tau"
+    },
+    "word_logits": [
+      {
+        "word": "yarın",
+        "top3": [
+          [
+            "tur_Latn",
+            656.94
+          ],
+          [
+            "azj_Latn",
+            621.161
+          ],
+          [
+            "sin_Sinh",
+            468.463
+          ]
+        ],
+        "gold_ranks": {
+          "tur_Latn": 1,
+          "eng_Latn": 120
+        }
+      },
+      {
+        "word": "bir",
+        "top3": [
+          [
+            "tur_Latn",
+            785.338
+          ],
+          [
+            "crh_Latn",
+            711.258
+          ],
+          [
+            "azj_Latn",
+            670.036
+          ]
+        ],
+        "gold_ranks": {
+          "tur_Latn": 1,
+          "eng_Latn": 59
+        }
+      },
+      {
+        "word": "status",
+        "top3": [
+          [
+            "sun_Latn",
+            563.867
+          ],
+          [
+            "mri_Latn",
+            531.12
+          ],
+          [
+            "ltg_Latn",
+            507.601
+          ]
+        ],
+        "gold_ranks": {
+          "tur_Latn": 122,
+          "eng_Latn": 54
+        }
+      },
+      {
+        "word": "yapıp",
+        "top3": [
+          [
+            "tur_Latn",
+            657.878
+          ],
+          [
+            "crh_Latn",
+            611.949
+          ],
+          [
+            "awa_Deva",
+            488.422
+          ]
+        ],
+        "gold_ranks": {
+          "tur_Latn": 1,
+          "eng_Latn": 48
+        }
+      },
+      {
+        "word": "işlerin",
+        "top3": [
+          [
+            "tur_Latn",
+            1053.484
+          ],
+          [
+            "tuk_Latn",
+            1041.664
+          ],
+          [
+            "crh_Latn",
+            988.789
+          ]
+        ],
+        "gold_ranks": {
+          "tur_Latn": 1,
+          "eng_Latn": 112
+        }
+      },
+      {
+        "word": "üstünden",
+        "top3": [
+          [
+            "tuk_Latn",
+            1228.018
+          ],
+          [
+            "lmo_Latn",
+            1220.593
+          ],
+          [
+            "crh_Latn",
+            1151.984
+          ]
+        ],
+        "gold_ranks": {
+          "tur_Latn": 4,
+          "eng_Latn": 41
+        }
+      },
+      {
+        "word": "geçelim",
+        "top3": [
+          [
+            "tur_Latn",
+            771.924
+          ],
+          [
+            "tuk_Latn",
+            748.473
+          ],
+          [
+            "kmr_Latn",
+            675.714
+          ]
+        ],
+        "gold_ranks": {
+          "tur_Latn": 1,
+          "eng_Latn": 90
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "es_en_cognate",
+    "title": "ES-EN: Từ đồng dạng (cognates) bị che nhầm ở Vòng 1",
+    "dataset": "cs_spa_eng",
+    "text": "Redland Market Village de Halloween Trick-or-Treat Fin de semana de noviembre y",
+    "gold": [
+      "eng_Latn",
+      "spa_Latn"
+    ],
+    "pred_vanilla": [
+      "spa_Latn"
+    ],
+    "pred_masklid": [
+      "spa_Latn"
+    ],
+    "pred_multilid": [
+      "nld_Latn"
+    ],
+    "diag_masklid": {
+      "round1_top5": [
+        [
+          "spa_Latn",
+          0.6384755373001099
+        ],
+        [
+          "fra_Latn",
+          0.09027398377656937
+        ],
+        [
+          "srd_Latn",
+          0.07931385934352875
+        ],
+        [
+          "swe_Latn",
+          0.02934621460735798
+        ],
+        [
+          "nld_Latn",
+          0.0280054472386837
+        ]
+      ],
+      "round1_l1": "spa_Latn",
+      "round1_l1_prob": 0.6384755373001099,
+      "round1_true_l2_rank": 32,
+      "round1_true_l2_prob": 0.0008596760453656316,
+      "total_words": 12,
+      "round1_masked_count": 2,
+      "round1_masked_words": [
+        "noviembre",
+        "y"
+      ],
+      "round1_assigned_words": [
+        "de",
+        "de",
+        "semana",
+        "de",
+        "noviembre",
+        "y"
+      ],
+      "collateral_masked_l2_words": [
+        "noviembre",
+        "y"
+      ],
+      "collateral_masked_l2_count": 2,
+      "remained_bytes_after_r1": 67,
+      "round2_top5": [
+        [
+          "srd_Latn",
+          0.2103731483221054
+        ],
+        [
+          "por_Latn",
+          0.17915846407413483
+        ],
+        [
+          "nld_Latn",
+          0.14065904915332794
+        ],
+        [
+          "fra_Latn",
+          0.12139833718538284
+        ],
+        [
+          "swe_Latn",
+          0.05958964303135872
+        ]
+      ],
+      "peek_round2_top1": [
+        "srd_Latn",
+        0.2103731483221054
+      ],
+      "termination_reason": "retry_low_conf"
+    },
+    "word_logits": [
+      {
+        "word": "Redland",
+        "top3": [
+          [
+            "tso_Latn",
+            572.274
+          ],
+          [
+            "vec_Latn",
+            563.896
+          ],
+          [
+            "swe_Latn",
+            525.039
+          ]
+        ],
+        "gold_ranks": {
+          "spa_Latn": 79,
+          "eng_Latn": 19
+        }
+      },
+      {
+        "word": "Market",
+        "top3": [
+          [
+            "lvs_Latn",
+            512.141
+          ],
+          [
+            "nob_Latn",
+            510.388
+          ],
+          [
+            "als_Latn",
+            496.429
+          ]
+        ],
+        "gold_ranks": {
+          "spa_Latn": 71,
+          "eng_Latn": 18
+        }
+      },
+      {
+        "word": "Village",
+        "top3": [
+          [
+            "oci_Latn",
+            670.89
+          ],
+          [
+            "ace_Latn",
+            518.823
+          ],
+          [
+            "hat_Latn",
+            508.802
+          ]
+        ],
+        "gold_ranks": {
+          "spa_Latn": 71,
+          "eng_Latn": 16
+        }
+      },
+      {
+        "word": "de",
+        "top3": [
+          [
+            "lmo_Latn",
+            289.666
+          ],
+          [
+            "lij_Latn",
+            260.368
+          ],
+          [
+            "cat_Latn",
+            254.412
+          ]
+        ],
+        "gold_ranks": {
+          "spa_Latn": 4,
+          "eng_Latn": 193
+        }
+      },
+      {
+        "word": "Halloween",
+        "top3": [
+          [
+            "sot_Latn",
+            563.719
+          ],
+          [
+            "ban_Latn",
+            470.779
+          ],
+          [
+            "jav_Latn",
+            455.899
+          ]
+        ],
+        "gold_ranks": {
+          "spa_Latn": 89,
+          "eng_Latn": 12
+        }
+      },
+      {
+        "word": "Trick-or-Treat",
+        "top3": [
+          [
+            "ron_Latn",
+            837.209
+          ],
+          [
+            "eng_Latn",
+            812.636
+          ],
+          [
+            "mlt_Latn",
+            768.47
+          ]
+        ],
+        "gold_ranks": {
+          "spa_Latn": 69,
+          "eng_Latn": 2
+        }
+      },
+      {
+        "word": "Fin",
+        "top3": [
+          [
+            "hau_Latn",
+            326.787
+          ],
+          [
+            "pap_Latn",
+            296.415
+          ],
+          [
+            "fon_Latn",
+            290.93
+          ]
+        ],
+        "gold_ranks": {
+          "spa_Latn": 22,
+          "eng_Latn": 71
+        }
+      },
+      {
+        "word": "de",
+        "top3": [
+          [
+            "lmo_Latn",
+            289.666
+          ],
+          [
+            "lij_Latn",
+            260.368
+          ],
+          [
+            "cat_Latn",
+            254.412
+          ]
+        ],
+        "gold_ranks": {
+          "spa_Latn": 4,
+          "eng_Latn": 193
+        }
+      },
+      {
+        "word": "semana",
+        "top3": [
+          [
+            "por_Latn",
+            459.056
+          ],
+          [
+            "tsn_Latn",
+            378.859
+          ],
+          [
+            "mag_Deva",
+            362.501
+          ]
+        ],
+        "gold_ranks": {
+          "spa_Latn": 4,
+          "eng_Latn": 103
+        }
+      },
+      {
+        "word": "de",
+        "top3": [
+          [
+            "lmo_Latn",
+            289.666
+          ],
+          [
+            "lij_Latn",
+            260.368
+          ],
+          [
+            "cat_Latn",
+            254.412
+          ]
+        ],
+        "gold_ranks": {
+          "spa_Latn": 4,
+          "eng_Latn": 193
+        }
+      },
+      {
+        "word": "noviembre",
+        "top3": [
+          [
+            "spa_Latn",
+            748.434
+          ],
+          [
+            "ayr_Latn",
+            736.038
+          ],
+          [
+            "quy_Latn",
+            695.17
+          ]
+        ],
+        "gold_ranks": {
+          "spa_Latn": 1,
+          "eng_Latn": 47
+        }
+      },
+      {
+        "word": "y",
+        "top3": [
+          [
+            "ast_Latn",
+            461.032
+          ],
+          [
+            "spa_Latn",
+            457.722
+          ],
+          [
+            "pap_Latn",
+            344.013
+          ]
+        ],
+        "gold_ranks": {
+          "spa_Latn": 2,
+          "eng_Latn": 140
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "msa_ea_dialect",
+    "title": "MSA-EA: Sụp đổ phương ngữ Ả Rập do trùng n-gram",
+    "dataset": "cs_msa_ea",
+    "text": "كانت الفتنة نائمة فعاقب الله من أيقظها .. الطف باسكندرية وبمصر كلها يارب من الفشلة والعكاكين والمتلجلجين",
+    "gold": [
+      "arb_Arab",
+      "arz_Arab"
+    ],
+    "pred_vanilla": [
+      "ary_Arab",
+      "arz_Arab"
+    ],
+    "pred_masklid": [
+      "ary_Arab",
+      "arz_Arab"
+    ],
+    "pred_multilid": [
+      "acm_Arab"
+    ],
+    "diag_masklid": {
+      "round1_top5": [
+        [
+          "ary_Arab",
+          0.43366941809654236
+        ],
+        [
+          "arz_Arab",
+          0.3204466998577118
+        ],
+        [
+          "arb_Arab",
+          0.206789031624794
+        ],
+        [
+          "ars_Arab",
+          0.0252822432667017
+        ],
+        [
+          "aeb_Arab",
+          0.00933591928333044
+        ]
+      ],
+      "round1_l1": "ary_Arab",
+      "round1_l1_prob": 0.43366941809654236,
+      "round1_true_l2_rank": 2,
+      "round1_true_l2_prob": 0.3204466998577118,
+      "total_words": 17,
+      "round1_masked_count": 6,
+      "round1_masked_words": [
+        "الفتنة",
+        "فعاقب",
+        "أيقظها",
+        "..",
+        "الفشلة",
+        "والمتلجلجين"
+      ],
+      "round1_assigned_words": [
+        "كانت",
+        "الفتنة",
+        "نائمة",
+        "فعاقب",
+        "الله",
+        "من",
+        "أيقظها",
+        "..",
+        "الطف",
+        "باسكندرية",
+        "كلها",
+        "يارب",
+        "من",
+        "الفشلة",
+        "والعكاكين",
+        "والمتلجلجين"
+      ],
+      "collateral_masked_l2_words": [
+        "الفتنة",
+        "فعاقب",
+        "أيقظها"
+      ],
+      "collateral_masked_l2_count": 3,
+      "remained_bytes_after_r1": 114,
+      "round2_top5": [
+        [
+          "arz_Arab",
+          0.7248513698577881
+        ],
+        [
+          "apc_Arab",
+          0.10694209486246109
+        ],
+        [
+          "arb_Arab",
+          0.08180992305278778
+        ],
+        [
+          "ajp_Arab",
+          0.059436362236738205
+        ],
+        [
+          "ars_Arab",
+          0.021833699196577072
+        ]
+      ],
+      "peek_round2_top1": [
+        "arz_Arab",
+        0.7248513698577881
+      ],
+      "termination_reason": "found_2_langs"
+    },
+    "word_logits": [
+      {
+        "word": "كانت",
+        "top3": [
+          [
+            "apc_Arab",
+            373.547
+          ],
+          [
+            "arz_Arab",
+            296.492
+          ],
+          [
+            "ajp_Arab",
+            291.7
+          ]
+        ],
+        "gold_ranks": {
+          "arb_Arab": 6,
+          "arz_Arab": 2
+        }
+      },
+      {
+        "word": "الفتنة",
+        "top3": [
+          [
+            "ary_Arab",
+            612.899
+          ],
+          [
+            "aeb_Arab",
+            512.125
+          ],
+          [
+            "bjn_Arab",
+            374.235
+          ]
+        ],
+        "gold_ranks": {
+          "arb_Arab": 6,
+          "arz_Arab": 4
+        }
+      },
+      {
+        "word": "نائمة",
+        "top3": [
+          [
+            "acm_Arab",
+            480.311
+          ],
+          [
+            "arb_Arab",
+            411.201
+          ],
+          [
+            "ars_Arab",
+            328.255
+          ]
+        ],
+        "gold_ranks": {
+          "arb_Arab": 2,
+          "arz_Arab": 26
+        }
+      },
+      {
+        "word": "فعاقب",
+        "top3": [
+          [
+            "arb_Arab",
+            646.652
+          ],
+          [
+            "ary_Arab",
+            609.557
+          ],
+          [
+            "tir_Ethi",
+            487.842
+          ]
+        ],
+        "gold_ranks": {
+          "arb_Arab": 1,
+          "arz_Arab": 17
+        }
+      },
+      {
+        "word": "الله",
+        "top3": [
+          [
+            "ars_Arab",
+            350.009
+          ],
+          [
+            "ajp_Arab",
+            293.066
+          ],
+          [
+            "pbt_Arab",
+            279.199
+          ]
+        ],
+        "gold_ranks": {
+          "arb_Arab": 24,
+          "arz_Arab": 12
+        }
+      },
+      {
+        "word": "من",
+        "top3": [
+          [
+            "ars_Arab",
+            218.918
+          ],
+          [
+            "apc_Arab",
+            214.225
+          ],
+          [
+            "ajp_Arab",
+            209.808
+          ]
+        ],
+        "gold_ranks": {
+          "arb_Arab": 6,
+          "arz_Arab": 4
+        }
+      },
+      {
+        "word": "أيقظها",
+        "top3": [
+          [
+            "ary_Arab",
+            446.91
+          ],
+          [
+            "ars_Arab",
+            442.24
+          ],
+          [
+            "arb_Arab",
+            439.19
+          ]
+        ],
+        "gold_ranks": {
+          "arb_Arab": 3,
+          "arz_Arab": 6
+        }
+      },
+      {
+        "word": "..",
+        "top3": [
+          [
+            "ary_Arab",
+            534.631
+          ],
+          [
+            "arz_Arab",
+            315.212
+          ],
+          [
+            "ron_Latn",
+            309.706
+          ]
+        ],
+        "gold_ranks": {
+          "arb_Arab": 116,
+          "arz_Arab": 2
+        }
+      },
+      {
+        "word": "الطف",
+        "top3": [
+          [
+            "apc_Arab",
+            344.796
+          ],
+          [
+            "aeb_Arab",
+            318.434
+          ],
+          [
+            "arb_Arab",
+            308.063
+          ]
+        ],
+        "gold_ranks": {
+          "arb_Arab": 3,
+          "arz_Arab": 8
+        }
+      },
+      {
+        "word": "باسكندرية",
+        "top3": [
+          [
+            "arz_Arab",
+            829.92
+          ],
+          [
+            "mag_Deva",
+            449.514
+          ],
+          [
+            "kas_Deva",
+            447.845
+          ]
+        ],
+        "gold_ranks": {
+          "arb_Arab": 11,
+          "arz_Arab": 1
+        }
+      },
+      {
+        "word": "وبمصر",
+        "top3": [
+          [
+            "arz_Arab",
+            527.485
+          ],
+          [
+            "arb_Arab",
+            439.513
+          ],
+          [
+            "urd_Arab",
+            303.08
+          ]
+        ],
+        "gold_ranks": {
+          "arb_Arab": 2,
+          "arz_Arab": 1
+        }
+      },
+      {
+        "word": "كلها",
+        "top3": [
+          [
+            "ars_Arab",
+            323.798
+          ],
+          [
+            "arz_Arab",
+            266.36
+          ],
+          [
+            "apc_Arab",
+            248.768
+          ]
+        ],
+        "gold_ranks": {
+          "arb_Arab": 8,
+          "arz_Arab": 2
+        }
+      },
+      {
+        "word": "يارب",
+        "top3": [
+          [
+            "ajp_Arab",
+            637.759
+          ],
+          [
+            "apc_Arab",
+            581.283
+          ],
+          [
+            "arz_Arab",
+            518.815
+          ]
+        ],
+        "gold_ranks": {
+          "arb_Arab": 10,
+          "arz_Arab": 3
+        }
+      },
+      {
+        "word": "من",
+        "top3": [
+          [
+            "ars_Arab",
+            218.918
+          ],
+          [
+            "apc_Arab",
+            214.225
+          ],
+          [
+            "ajp_Arab",
+            209.808
+          ]
+        ],
+        "gold_ranks": {
+          "arb_Arab": 6,
+          "arz_Arab": 4
+        }
+      },
+      {
+        "word": "الفشلة",
+        "top3": [
+          [
+            "aeb_Arab",
+            704.503
+          ],
+          [
+            "ary_Arab",
+            581.399
+          ],
+          [
+            "arb_Arab",
+            566.484
+          ]
+        ],
+        "gold_ranks": {
+          "arb_Arab": 3,
+          "arz_Arab": 4
+        }
+      },
+      {
+        "word": "والعكاكين",
+        "top3": [
+          [
+            "arb_Arab",
+            545.18
+          ],
+          [
+            "aeb_Arab",
+            519.468
+          ],
+          [
+            "ars_Arab",
+            463.666
+          ]
+        ],
+        "gold_ranks": {
+          "arb_Arab": 1,
+          "arz_Arab": 5
+        }
+      },
+      {
+        "word": "والمتلجلجين",
+        "top3": [
+          [
+            "apc_Arab",
+            664.979
+          ],
+          [
+            "ary_Arab",
+            658.274
+          ],
+          [
+            "aeb_Arab",
+            648.506
+          ]
+        ],
+        "gold_ranks": {
+          "arb_Arab": 4,
+          "arz_Arab": 7
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "ascend_unspaced",
+    "title": "ASCEND: Dính chữ Hán-Anh không khoảng trắng thành 1 token",
+    "dataset": "cs_zho_eng",
+    "text": "no我专业是那个i s m information systems management",
+    "gold": [
+      "cmn_Hani",
+      "eng_Latn"
+    ],
+    "pred_vanilla": [],
+    "pred_masklid": [
+      "swe_Latn"
+    ],
+    "pred_multilid": [
+      "tpi_Latn"
+    ],
+    "diag_masklid": {
+      "round1_top5": [
+        [
+          "swe_Latn",
+          0.18750417232513428
+        ],
+        [
+          "lvs_Latn",
+          0.13078969717025757
+        ],
+        [
+          "eng_Latn",
+          0.09635791927576065
+        ],
+        [
+          "mlt_Latn",
+          0.09387586265802383
+        ],
+        [
+          "dan_Latn",
+          0.07379356771707535
+        ]
+      ],
+      "round1_l1": "swe_Latn",
+      "round1_l1_prob": 0.18750417232513428,
+      "round1_true_l2_rank": 3,
+      "round1_true_l2_prob": 0.09635791927576065,
+      "total_words": 6,
+      "round1_masked_count": 1,
+      "round1_masked_words": [
+        "information"
+      ],
+      "round1_assigned_words": [
+        "information",
+        "systems"
+      ],
+      "collateral_masked_l2_words": [],
+      "collateral_masked_l2_count": 0,
+      "remained_bytes_after_r1": 44,
+      "round2_top5": [
+        [
+          "nld_Latn",
+          0.15716372430324554
+        ],
+        [
+          "lvs_Latn",
+          0.1490524262189865
+        ],
+        [
+          "kin_Latn",
+          0.12750832736492157
+        ],
+        [
+          "eng_Latn",
+          0.12403800338506699
+        ],
+        [
+          "mlt_Latn",
+          0.06460383534431458
+        ]
+      ],
+      "peek_round2_top1": [
+        "nld_Latn",
+        0.15716372430324554
+      ],
+      "termination_reason": "retry_short_masked"
+    },
+    "word_logits": [
+      {
+        "word": "no我专业是那个i",
+        "top3": [
+          [
+            "fuv_Latn",
+            319.051
+          ],
+          [
+            "cmn_Hani",
+            276.735
+          ],
+          [
+            "fur_Latn",
+            228.204
+          ]
+        ],
+        "gold_ranks": {
+          "cmn_Hani": 2,
+          "eng_Latn": 52
+        }
+      },
+      {
+        "word": "s",
+        "top3": [
+          [
+            "ast_Latn",
+            352.371
+          ],
+          [
+            "nno_Latn",
+            268.303
+          ],
+          [
+            "fao_Latn",
+            262.615
+          ]
+        ],
+        "gold_ranks": {
+          "cmn_Hani": 200,
+          "eng_Latn": 155
+        }
+      },
+      {
+        "word": "m",
+        "top3": [
+          [
+            "ibo_Latn",
+            345.708
+          ],
+          [
+            "nld_Latn",
+            283.259
+          ],
+          [
+            "xho_Latn",
+            269.063
+          ]
+        ],
+        "gold_ranks": {
+          "cmn_Hani": 130,
+          "eng_Latn": 20
+        }
+      },
+      {
+        "word": "information",
+        "top3": [
+          [
+            "swe_Latn",
+            621.681
+          ],
+          [
+            "por_Latn",
+            582.001
+          ],
+          [
+            "dan_Latn",
+            523.306
+          ]
+        ],
+        "gold_ranks": {
+          "cmn_Hani": 191,
+          "eng_Latn": 13
+        }
+      },
+      {
+        "word": "systems",
+        "top3": [
+          [
+            "bug_Latn",
+            601.06
+          ],
+          [
+            "ltg_Latn",
+            535.926
+          ],
+          [
+            "eng_Latn",
+            441.435
+          ]
+        ],
+        "gold_ranks": {
+          "cmn_Hani": 186,
+          "eng_Latn": 3
+        }
+      },
+      {
+        "word": "management",
+        "top3": [
+          [
+            "npi_Latn",
+            623.187
+          ],
+          [
+            "mai_Deva",
+            522.37
+          ],
+          [
+            "mag_Deva",
+            521.71
+          ]
+        ],
+        "gold_ranks": {
+          "cmn_Hani": 197,
+          "eng_Latn": 9
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "multilid_mono_fp",
+    "title": "Đơn ngữ: MultiLID báo động giả đa nhãn do Sigmoid độc lập",
+    "dataset": "mono_eus",
+    "text": "nola dakit hau deklaratu behar dudan?",
+    "gold": [
+      "eus_Latn"
+    ],
+    "pred_vanilla": [
+      "eus_Latn"
+    ],
+    "pred_masklid": [
+      "eus_Latn"
+    ],
+    "pred_multilid": [
+      "eus_Latn",
+      "tur_Latn"
+    ],
+    "diag_masklid": {
+      "round1_top5": [
+        [
+          "eus_Latn",
+          0.9999977350234985
+        ],
+        [
+          "ind_Latn",
+          9.376036587127601e-07
+        ],
+        [
+          "min_Latn",
+          6.985030154282867e-07
+        ],
+        [
+          "swe_Latn",
+          9.071473527910712e-08
+        ],
+        [
+          "lit_Latn",
+          8.722570044028544e-08
+        ]
+      ],
+      "round1_l1": "eus_Latn",
+      "round1_l1_prob": 0.9999977350234985,
+      "round1_true_l2_rank": null,
+      "round1_true_l2_prob": null,
+      "total_words": 6,
+      "round1_masked_count": 6,
+      "round1_masked_words": [
+        "nola",
+        "dakit",
+        "hau",
+        "deklaratu",
+        "behar",
+        "dudan?"
+      ],
+      "round1_assigned_words": [
+        "nola",
+        "dakit",
+        "hau",
+        "deklaratu",
+        "behar",
+        "dudan?"
+      ],
+      "collateral_masked_l2_words": [],
+      "collateral_masked_l2_count": 0,
+      "remained_bytes_after_r1": 0,
+      "round2_top5": [],
+      "peek_round2_top1": null,
+      "termination_reason": "remained_bytes_below_tau"
+    },
+    "word_logits": [
+      {
+        "word": "nola",
+        "top3": [
+          [
+            "awa_Deva",
+            382.759
+          ],
+          [
+            "eus_Latn",
+            332.655
+          ],
+          [
+            "tzm_Tfng",
+            309.634
+          ]
+        ],
+        "gold_ranks": {
+          "eus_Latn": 2
+        }
+      },
+      {
+        "word": "dakit",
+        "top3": [
+          [
+            "eus_Latn",
+            530.765
+          ],
+          [
+            "pag_Latn",
+            460.049
+          ],
+          [
+            "zsm_Latn",
+            422.486
+          ]
+        ],
+        "gold_ranks": {
+          "eus_Latn": 1
+        }
+      },
+      {
+        "word": "hau",
+        "top3": [
+          [
+            "eus_Latn",
+            737.027
+          ],
+          [
+            "ckb_Arab",
+            351.954
+          ],
+          [
+            "ace_Arab",
+            338.877
+          ]
+        ],
+        "gold_ranks": {
+          "eus_Latn": 1
+        }
+      },
+      {
+        "word": "deklaratu",
+        "top3": [
+          [
+            "min_Latn",
+            920.266
+          ],
+          [
+            "eus_Latn",
+            896.351
+          ],
+          [
+            "lit_Latn",
+            811.015
+          ]
+        ],
+        "gold_ranks": {
+          "eus_Latn": 2
+        }
+      },
+      {
+        "word": "behar",
+        "top3": [
+          [
+            "eus_Latn",
+            579.818
+          ],
+          [
+            "npi_Latn",
+            433.901
+          ],
+          [
+            "bjn_Latn",
+            364.726
+          ]
+        ],
+        "gold_ranks": {
+          "eus_Latn": 1
+        }
+      },
+      {
+        "word": "dudan?",
+        "top3": [
+          [
+            "cym_Latn",
+            517.636
+          ],
+          [
+            "mkd_Cyrl",
+            467.442
+          ],
+          [
+            "eus_Latn",
+            448.152
+          ]
+        ],
+        "gold_ranks": {
+          "eus_Latn": 3
+        }
+      }
+    ]
+  }
+]

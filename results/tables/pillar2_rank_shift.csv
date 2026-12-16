@@ -1,0 +1,8 @@
+dataset,S,r1_l2_median_rank,r1_l2_mean_rank,r1_l2_mean_prob,r2_l2_mean_prob,r2_l2_top1_rate_pct,top_crowding_langs
+cs_tur_eng,339,12.0,16.39,0.0115,0.308,34.22,"azj_Latn(280), crh_Latn(278), tuk_Latn(256), kmr_Latn(126)"
+cs_eus_spa,441,17.0,34.86,0.021,0.3093,23.13,"epo_Latn(175), srd_Latn(112), pol_Latn(98), slv_Latn(95)"
+cs_hin_eng,256,13.0,22.99,0.029,0.12,14.45,"ekk_Latn(76), wol_Latn(75), swh_Latn(60), sun_Latn(47)"
+cs_npi_eng,729,13.0,30.12,0.0369,0.0711,8.23,"hin_Latn(381), wol_Latn(269), ekk_Latn(242), swh_Latn(175)"
+cs_spa_eng,926,14.0,21.99,0.0256,0.1322,15.33,"ayr_Latn(362), pap_Latn(258), por_Latn(232), quy_Latn(174)"
+cs_msa_ea,158,3.0,3.39,0.0922,0.4391,50.63,"ary_Arab(119), ars_Arab(119), aeb_Arab(100), ajp_Arab(77)"
+cs_zho_eng,213,8.0,19.05,0.0246,0.3383,9.39,"yue_Hani(133), jpn_Jpan(117), kor_Hang(71), dan_Latn(54)"

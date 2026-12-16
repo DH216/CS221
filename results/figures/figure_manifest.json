@@ -1,0 +1,16 @@
+{
+  "source_tables": [
+    "pillar1_table1_reproduction.csv",
+    "pillar2_method_comparison.csv",
+    "pillar2_rank_shift.csv",
+    "pillar2_l2_length_strata.csv",
+    "pillar3_error_taxonomy.csv",
+    "pillar4_ablation_tau_alpha.csv"
+  ],
+  "palette": "Okabe-Ito (colorblind-safe)",
+  "dpi": 600,
+  "formats": [
+    "png",
+    "pdf"
+  ]
+}
